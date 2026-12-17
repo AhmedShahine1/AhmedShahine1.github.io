@@ -32,3 +32,54 @@ main>section{min-height:85svh;display:flex;align-items:center;padding:100px 0;bo
 @media(max-width:850px){main>section{min-height:auto;padding:75px 0}.hero-grid{padding:110px 0 65px}.section-head,#about .profile,#projects .gov-feature{grid-template-columns:1fr;gap:12px}.impact-bento{grid-template-columns:repeat(2,minmax(0,1fr))}.impact-feature{grid-row:auto;grid-column:1/-1}.timeline{grid-template-columns:1fr}.ai-roadmap{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ai-roadmap article{border:1px solid #496b8c;border-radius:12px!important}}
 @media(max-width:520px){.hero h1{font-size:clamp(48px,12vw,64px)}#skills .skillmatrix,#education .cards{grid-template-columns:1fr}.ai-roadmap{grid-template-columns:1fr}.section-head h2{font-size:38px}.impact-tile{padding:14px}.world-background{opacity:.7}}
 @media(prefers-reduced-motion:reduce){.reveal.show{animation:none}.surface-active::after{display:none}}
+
+/* Wide cinematic hero and animated, distinct card surfaces */
+.hero-grid{width:min(1320px,92vw);text-align:center;padding:140px 0 80px}
+.hero-grid>div:first-child{max-width:none;width:100%;background:none;padding:0}
+.hero h1{font-size:clamp(58px,10vw,144px);letter-spacing:-.065em;line-height:1.04;text-shadow:0 8px 45px #050b16}
+.hero-role{font-size:clamp(21px,3.1vw,38px);margin:24px auto 12px;text-wrap:balance}
+.hero p{max-width:810px;margin:20px auto 30px;font-size:clamp(15px,1.65vw,19px);text-wrap:balance}
+.hero .actions,.hero .focus-pills{justify-content:center}
+.hero .eyebrow{margin-bottom:26px}
+.scroll-cue{margin-top:55px;display:inline-flex}.scroll-cue span{animation:scroll-nudge 2s ease-in-out infinite}
+@keyframes scroll-nudge{50%{transform:translateY(5px)}}
+main>section{min-height:0;padding:100px 0;scroll-margin-top:95px}
+.section-head p{background:none}
+.impact-bento{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:auto;gap:16px}
+.impact-feature{grid-column:span 4;grid-row:span 2;min-height:300px}
+.impact-tile{grid-column:span 2;min-height:150px}
+.impact-tile:last-child{grid-column:span 2}
+.impact-feature,.impact-tile,.skillgroup,.case,.ai-roadmap article,.card,.profile-facts{border-radius:22px;background:linear-gradient(145deg,#142b43f5,#0a1425f5);border:1px solid #34516a;box-shadow:0 14px 40px #0003}
+.impact-tile:nth-child(3n){background:linear-gradient(145deg,#262445f5,#10182cf5)}
+.impact-feature{background:linear-gradient(125deg,#153c50f5,#112039f5 65%,#241a42f5)}
+.impact-tile strong{font-size:clamp(33px,4vw,49px)}
+.impact-symbol{border-radius:50%;width:40px;height:40px;font-size:23px;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+#skills .skillmatrix{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.skillgroup{min-height:215px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.skillgroup:nth-child(1),.skillgroup:nth-child(4){background:linear-gradient(145deg,#202b4cf5,#0a1528f5)}
+.skillgroup .tag{transition:background .25s,border-color .25s,color .25s,transform .25s}
+.skillgroup:hover .tag{background:#1c3a50;border-color:#44788f}
+.ai-roadmap{gap:14px}.ai-roadmap article,.ai-roadmap article:first-child,.ai-roadmap article:last-child{border-radius:20px;border:1px solid #34516a}
+.ai-roadmap small{transition:transform .35s,color .35s}
+#education .cards{grid-template-columns:repeat(3,minmax(0,1fr))}.cards>.card:last-child{grid-column:auto}
+.case-grid>div{border-radius:12px;transition:background .25s,border-color .25s}
+.case-grid>div:hover{background:#173047;border-color:#497995}
+.gov-feature:after,.surface-active::after{display:none!important}
+.gov-feature .gov-preview{transition:transform .4s,box-shadow .4s}
+.gov-feature:hover .gov-preview{box-shadow:0 20px 45px #0007}
+.career-active .experience{animation:detail-in .4s ease-out}
+@keyframes detail-in{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card-arrived{animation:card-arrive .7s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--entrance-delay,0ms)}
+@keyframes card-arrive{from{opacity:.45;translate:0 25px;scale:.97}to{opacity:1;translate:0 0;scale:1}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ :is(.impact-feature,.impact-tile,.skillgroup,.case,.ai-roadmap article,.card,.profile-facts,.gov-feature){transition:transform .4s cubic-bezier(.16,1,.3,1),border-color .35s,box-shadow .35s}
+ :is(.impact-feature,.impact-tile,.skillgroup,.case,.ai-roadmap article,.card,.profile-facts,.gov-feature):hover{transform:translateY(-7px);border-color:#67e8f9;box-shadow:0 22px 55px #0007,0 0 26px #22d3ee18}
+ .impact-tile:hover .impact-symbol{transform:rotate(-12deg) scale(1.15)}
+ .skillgroup:hover h3{color:#a5f3fc}
+ .skillgroup .tag:hover{transform:translateY(-3px);color:white;border-color:#67e8f9}
+ .ai-roadmap article:hover small{transform:translateX(8px);color:#c4b5fd}
+ .gov-feature:hover .gov-preview{transform:scale(1.012)}
+}
+@media(max-width:850px){.hero-grid{padding:110px 0 65px}.hero h1{font-size:clamp(48px,10vw,88px)}main>section{padding:65px 0}.impact-bento{grid-template-columns:repeat(2,minmax(0,1fr))}.impact-feature{grid-column:1/-1;grid-row:auto;min-height:0}.impact-tile,.impact-tile:last-child{grid-column:span 1}#skills .skillmatrix,#education .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.hero h1{font-size:clamp(43px,11vw,58px)}.hero-role{font-size:21px}.hero .actions{gap:8px}.impact-tile{min-height:135px}.impact-tile strong{font-size:33px}#skills .skillmatrix,#education .cards{grid-template-columns:1fr}.skillgroup{min-height:0}.hero .focus-pills{gap:6px}}
+@media(prefers-reduced-motion:reduce){.card-arrived,.scroll-cue span,.career-active .experience{animation:none!important}}
