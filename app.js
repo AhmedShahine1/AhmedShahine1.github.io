@@ -43,20 +43,10 @@ if(cv){
 // Contextual interactions retain the original content and keyboard access.
 const stages=['Select files and prepare document metadata.','Authorize the upload and validate metadata.','Issue a limited upload URL for the client.','Upload file bytes directly to S3 without proxying them through the API.','Confirm the upload and persist document metadata.'];
 $$('[data-stage]').forEach(b=>b.addEventListener('click',()=>{$$('[data-stage]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelector('.architecture-detail').textContent=stages[Number(b.dataset.stage)]}));
-$$('[data-compare]').forEach(b=>b.addEventListener('click',()=>{$$('[data-compare]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelector('.impact-comparison').dataset.view=b.dataset.compare}));
 
-const experience=document.querySelector('.experience-list');
-if(experience){
- const entries=[...experience.querySelectorAll('.timeline')];
- entries.forEach((entry,i)=>{
- const heading=entry.querySelector('.time'),detail=entry.querySelector('.experience');
- const button=document.createElement('button');button.type='button';button.className='career-select';button.innerHTML=heading.innerHTML;button.setAttribute('aria-expanded',String(i===0));detail.id='career-panel-'+i;button.setAttribute('aria-controls',detail.id);heading.replaceChildren(button);detail.hidden=i!==0;entry.classList.toggle('career-active',i===0);
- button.addEventListener('click',()=>{entries.forEach(e=>{const selected=e===entry;e.classList.toggle('career-active',selected);e.querySelector('button').setAttribute('aria-expanded',String(selected));e.querySelector('.experience').hidden=!selected})});
- });
-}
 
 // Staggered entrances and real metric animations; content stays readable without JS.
-const animatedCards=[...$$('.impact-feature,.impact-tile,.skillgroup,.profile-facts,.case,.ai-roadmap article,.card,.gov-feature')];
+const animatedCards=[...$$('.impact-feature,.impact-tile,.skillgroup,.profile-facts,.case,.ai-roadmap article,.card,.gov-feature,.timeline')];
 if('IntersectionObserver' in window&&!reduce.matches){
  const cardsObserver=new IntersectionObserver(entries=>{
   entries.forEach(({target,isIntersecting})=>{
@@ -72,7 +62,7 @@ if('IntersectionObserver' in window&&!reduce.matches){
    metricsObserver.unobserve(target);
    if(reduce.matches)return;
    const original=target.textContent,match=original.match(/^(\d+)(.*)$/);
-   if(!match)return;
+   if(!match || target.classList.contains('static-metric') || target.closest('.hero-metric-feature'))return;
    const value=Number(match[1]),suffix=match[2],start=performance.now();
    target.setAttribute('aria-label',original);
    function tick(now){const p=Math.min(1,(now-start)/850);target.textContent=Math.round(value*(1-Math.pow(1-p,3)))+suffix;if(p<1&&!reduce.matches)requestAnimationFrame(tick);else target.textContent=original}
