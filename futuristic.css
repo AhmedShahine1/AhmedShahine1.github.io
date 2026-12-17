@@ -7,18 +7,13 @@ body:before{background:radial-gradient(ellipse at 80% 8%,#0759a62c,transparent 3
 .impact-dashboard{margin-top:32px}.impact-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px}.impact-heading h2{font:700 clamp(26px,3.5vw,40px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-.04em;margin:8px 0 0}.impact-heading h2 span{color:var(--cyan)}.impact-heading a{color:var(--cyan);font-size:12px;text-decoration:none;padding-bottom:4px}.impact-heading a:hover{text-decoration:underline}.impact-bento{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:12px;grid-auto-rows:minmax(126px,auto)}.impact-feature,.impact-tile{position:relative;overflow:hidden;min-width:0;padding:20px;border:1px solid #29445e;border-radius:16px;background:linear-gradient(145deg,#102136,#0a1424);transition:border-color .25s,transform .25s}.impact-feature:hover,.impact-tile:hover{border-color:#00e5ff80;transform:translateY(-3px)}.impact-feature{grid-row:span 2;background:radial-gradient(ellipse at 100% 0%,#087da52a,transparent 65%),linear-gradient(145deg,#10283d,#0a1424);border-color:#227084}.impact-top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#a5b7cc;font-size:9px;letter-spacing:.11em;font-weight:600}.impact-symbol{width:30px;height:30px;display:grid;place-items:center;color:#67e8f9;font-size:19px;line-height:1;border:1px solid #326178;border-radius:9px;background:#00e5ff0b}.impact-feature h3{font:600 16px "Space Grotesk",sans-serif;margin:16px 0 8px}.impact-result{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-family:"Space Grotesk",sans-serif}.impact-result del{font-size:25px;color:#9aabc0}.impact-result>span{color:#7d93ab}.impact-result strong{font-size:clamp(34px,4vw,48px);color:#67e8f9;line-height:1.15}.impact-comparison{margin:16px 0}.impact-comparison>div{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:8px;margin:9px 0}.impact-comparison span{font-size:10px;color:var(--muted)}.impact-comparison i{display:block;height:7px;border-radius:6px}.impact-before{width:100%;background:#526880}.impact-after{width:3.33%;background:#00e5ff;box-shadow:0 0 9px #00e5ff80}.impact-tile strong{display:block;font:700 clamp(26px,3vw,38px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-.04em;margin:12px 0 0;color:#f1f5f9}.impact-tile:nth-child(3n) strong{color:#c4b5fd}.impact-feature p,.impact-tile p{font-size:12px;line-height:1.5;color:var(--muted);margin:6px 0 0}.impact-tile:last-child{grid-column:span 2}.impact-note{font-size:11px!important;margin:12px 0 0!important;color:var(--muted)}@media(max-width:1000px){.impact-bento{grid-template-columns:repeat(3,minmax(0,1fr))}.impact-feature{grid-column:span 2;grid-row:span 2}.impact-tile:last-child{grid-column:span 2}}@media(max-width:700px){.impact-bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}.impact-feature{grid-row:auto;grid-column:1/-1}.impact-tile:last-child{grid-column:1/-1}.impact-heading{align-items:start;flex-direction:column}.impact-feature,.impact-tile{padding:15px}.impact-top{font-size:8px;letter-spacing:.05em}}@media(prefers-reduced-motion:reduce){.impact-feature:hover,.impact-tile:hover{transform:none}}
 
 
-/* Circuit response — static content, localized background illumination */
-.circuit-field{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  .ambient .beam,.ambient .particle{animation:none;opacity:.15}
-  .hero-art img{animation:none}
-  :is(.impact-feature,.impact-tile,.skillgroup,.profile-story,.profile-facts,.case,.timeline,.ai-roadmap article,.card,.gov-feature,.contact){transition:border-color .25s,box-shadow .25s}
-  :is(.impact-feature,.impact-tile,.skillgroup,.card,.repo-card):hover{transform:none}
-  :is(.impact-feature,.impact-tile,.skillgroup,.profile-story,.profile-facts,.case,.timeline,.ai-roadmap article,.card,.gov-feature,.contact).circuit-active{border-color:#397f98;box-shadow:0 0 24px #00e5ff12,inset 0 1px 0 #67e8f933}
-  .circuit-active .impact-symbol,.circuit-active .num,.circuit-active .kicker{color:#a5f3fc;text-shadow:0 0 12px #22d3ee55}
-  .btn,.nav-cta,.tag,.flow span,.focus-pills span{transition:background .2s,border-color .2s,box-shadow .2s,color .2s}
-  .btn:hover,.nav-cta:hover{box-shadow:0 0 22px #00e5ff30}
-  :is(.tag,.flow span,.focus-pills span):hover{border-color:#397f98;background:#15344a;color:#e2f8ff}
-  .flow span:hover{box-shadow:0 0 12px #22d3ee25}
-}
-@media(prefers-reduced-motion:reduce),(hover:none),(pointer:coarse){.circuit-field{display:none}}
+
+/* Liquid interaction — responsive wave field behind the content */
+body{isolation:isolate}
+body:after{opacity:.025}
+.ambient{display:none}
+.liquid-field{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.85;filter:blur(1px)}
+.hero-art img{animation:none}
+:is(.impact-feature,.impact-tile,.skillgroup,.card,.repo-card):hover{transform:none}
+:is(.impact-feature,.impact-tile,.skillgroup,.card,.case,.timeline,.ai-roadmap article){transition:border-color .25s,box-shadow .25s}
+@media(prefers-reduced-motion:reduce),(hover:none),(pointer:coarse){.liquid-field{display:none}}
