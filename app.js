@@ -20,9 +20,9 @@ if(cv){
  const ctx=cv.getContext('2d');
  if(ctx){
  const N=540, tau=Math.PI*2;
- const chapters=['home','impact','about','skills','experience','case-studies','projects','ai-journey','education','contact'].map(id=>document.getElementById(id)).filter(Boolean);
- const shapes=[0,1,0,2,3,2,1,4,4,0];
- const colors=[[68,200,255],[91,219,243],[100,190,255],[152,118,255],[81,206,255],[75,195,240],[126,161,255],[175,125,255],[146,144,255],[75,214,255]];
+ const chapters=['home','about','skills','experience','case-studies','projects','ai-journey','education','contact'].map(id=>document.getElementById(id)).filter(Boolean);
+ const shapes=[0,0,2,3,2,1,4,4,0];
+ const colors=[[68,200,255],[100,190,255],[152,118,255],[81,206,255],[75,195,240],[126,161,255],[175,125,255],[146,144,255],[75,214,255]];
  const pts=Array.from({length:N},(_,i)=>{const y=1-2*(i+.5)/N,a=i*2.399963,r=Math.sqrt(1-y*y);return [Math.cos(a)*r,y,Math.sin(a)*r]});
  const current=pts.map(p=>p.slice());
  let w=0,h=0,px=0,py=0,mx=0,my=0,chapter=0,scene=0,raf=0,last=0,angle=0,offset=.5,stops=[];
@@ -45,8 +45,8 @@ const stages=['Select files and prepare document metadata.','Authorize the uploa
 $$('[data-stage]').forEach(b=>b.addEventListener('click',()=>{$$('[data-stage]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelector('.architecture-detail').textContent=stages[Number(b.dataset.stage)]}));
 
 
-// Staggered entrances and real metric animations; content stays readable without JS.
-const animatedCards=[...$$('.impact-feature,.impact-tile,.skillgroup,.profile-facts,.case,.ai-roadmap article,.card,.gov-feature,.timeline')];
+// Staggered entrances; content stays readable without JS.
+const animatedCards=[...$$('.skillgroup,.profile-facts,.case,.ai-roadmap article,.card,.gov-feature,.timeline')];
 if('IntersectionObserver' in window&&!reduce.matches){
  const cardsObserver=new IntersectionObserver(entries=>{
   entries.forEach(({target,isIntersecting})=>{
@@ -56,18 +56,5 @@ if('IntersectionObserver' in window&&!reduce.matches){
   });
  },{threshold:.12});
  animatedCards.forEach((card,i)=>{card.style.setProperty('--entrance-delay',Math.min(i%4,3)*85+'ms');cardsObserver.observe(card)});
- const metricsObserver=new IntersectionObserver(entries=>{
-  entries.forEach(({target,isIntersecting})=>{
-   if(!isIntersecting)return;
-   metricsObserver.unobserve(target);
-   if(reduce.matches)return;
-   const original=target.textContent,match=original.match(/^(\d+)(.*)$/);
-   if(!match || target.classList.contains('static-metric') || target.closest('.hero-metric-feature'))return;
-   const value=Number(match[1]),suffix=match[2],start=performance.now();
-   target.setAttribute('aria-label',original);
-   function tick(now){const p=Math.min(1,(now-start)/850);target.textContent=Math.round(value*(1-Math.pow(1-p,3)))+suffix;if(p<1&&!reduce.matches)requestAnimationFrame(tick);else target.textContent=original}
-   requestAnimationFrame(tick);
-  });
- },{threshold:.65});
- $$('.impact-tile strong').forEach(el=>metricsObserver.observe(el));
+
 }
