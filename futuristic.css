@@ -83,3 +83,35 @@ main>section{min-height:0;padding:100px 0;scroll-margin-top:95px}
 @media(max-width:850px){.hero-grid{padding:110px 0 65px}.hero h1{font-size:clamp(48px,10vw,88px)}main>section{padding:65px 0}.impact-bento{grid-template-columns:repeat(2,minmax(0,1fr))}.impact-feature{grid-column:1/-1;grid-row:auto;min-height:0}.impact-tile,.impact-tile:last-child{grid-column:span 1}#skills .skillmatrix,#education .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.hero h1{font-size:clamp(43px,11vw,58px)}.hero-role{font-size:21px}.hero .actions{gap:8px}.impact-tile{min-height:135px}.impact-tile strong{font-size:33px}#skills .skillmatrix,#education .cards{grid-template-columns:1fr}.skillgroup{min-height:0}.hero .focus-pills{gap:6px}}
 @media(prefers-reduced-motion:reduce){.card-arrived,.scroll-cue span,.career-active .experience{animation:none!important}}
+
+/* Compact integrated hero metrics and open career timeline */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:0;padding:110px 0 28px}
+.hero-grid{padding:15px 0 32px;width:min(1320px,92vw);margin:0 auto}
+.hero h1{font-size:clamp(52px,8.5vw,120px)}
+.hero .eyebrow{margin-bottom:14px}.hero-role{margin:14px auto 8px}.hero p{margin:12px auto 20px}
+.hero .focus-pills{margin-top:16px}
+.hero-impact{margin:8px auto 0;width:min(1180px,92vw);scroll-margin-top:100px}
+.hero-impact-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.hero-impact-head a{font-size:11px;color:var(--cyan);text-decoration:none}
+.hero-impact-head a:hover{text-decoration:underline}
+.hero-metrics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.hero-metrics .hero-metric{grid-column:auto;min-height:0;padding:14px 12px;border-radius:14px;background:linear-gradient(145deg,#13283eeb,#091524ef);display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.hero-metrics .hero-metric-feature{background:linear-gradient(145deg,#164154ef,#112039ef);border-color:#397e95}
+.hero-metrics .impact-symbol{width:28px;height:28px;font-size:16px;border-radius:8px}
+.hero-metrics .hero-metric strong{font-size:clamp(20px,2.25vw,34px);white-space:nowrap;margin:3px 0 0;letter-spacing:-.045em;line-height:1.2}
+.hero-metrics .hero-metric-feature strong{font-size:clamp(17px,1.9vw,28px);color:#67e8f9}
+.hero-metrics .hero-metric p{font-size:11px;line-height:1.4;margin:0}
+.hero .hero-scroll{margin:20px auto 0;text-align:center}
+.hero-impact .impact-note{text-align:center}
+#experience .experience-list{display:grid;grid-template-columns:1fr;gap:20px}
+#experience .timeline{grid-template-columns: minmax(180px,230px) minmax(0,1fr);border-radius:20px;padding:26px;gap:24px;background:linear-gradient(125deg,#12283bea,#0b1728ef);border-color:#34516a;position:relative;transition:border-color .25s,box-shadow .25s}
+#experience .timeline .time{padding:6px 0 6px 12px;font-size:12px;line-height:1.8;border-left:2px solid #38bdf8}
+#experience .timeline .time strong{display:block;font:600 22px/1.4 "Space Grotesk",sans-serif;color:#f1f5f9;margin:5px 0}
+#experience .timeline .experience{padding:0 0 0 24px;border-left:1px solid #34516a}
+#experience .timeline .experience h3{font-size:23px;margin-top:0}
+#experience .timeline .experience p{font-size:14px;line-height:1.7}
+#experience .timeline .experience li{font-size:13px}
+@media(hover:hover){#experience .timeline:hover{border-color:#67e8f9;box-shadow:0 12px 35px #00e5ff12}}
+@media(max-width:1000px){.hero-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-metrics .hero-metric strong{font-size:28px}.hero-metrics .hero-metric-feature strong{font-size:24px}}
+@media(max-width:850px){.hero{padding:100px 0 25px}.hero-grid{padding:12px 0 24px}#experience .timeline{grid-template-columns:1fr;gap:16px;padding:22px}#experience .timeline .experience{border:0;padding:0}}
+@media(max-width:520px){.hero h1{font-size:clamp(43px,11vw,58px)}.hero-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-metrics .hero-metric{padding:12px}.hero-impact-head{align-items:flex-start}.hero-impact-head a{text-align:right}.hero .hero-scroll{margin-top:16px}}
