@@ -115,3 +115,6 @@ main>section{min-height:0;padding:100px 0;scroll-margin-top:95px}
 @media(max-width:1000px){.hero-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-metrics .hero-metric strong{font-size:28px}.hero-metrics .hero-metric-feature strong{font-size:24px}}
 @media(max-width:850px){.hero{padding:100px 0 25px}.hero-grid{padding:12px 0 24px}#experience .timeline{grid-template-columns:1fr;gap:16px;padding:22px}#experience .timeline .experience{border:0;padding:0}}
 @media(max-width:520px){.hero h1{font-size:clamp(43px,11vw,58px)}.hero-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-metrics .hero-metric{padding:12px}.hero-impact-head{align-items:flex-start}.hero-impact-head a{text-align:right}.hero .hero-scroll{margin-top:16px}}
+
+/* Hero without the standalone metrics showcase */
+.hero{min-height: min(850px,100svh);padding:110px 0 42px}.hero-grid{padding:20px 0 30px}.hero .hero-scroll{margin:24px auto 0}@media(max-width:850px){.hero{min-height:85svh;padding:105px 0 45px}}
