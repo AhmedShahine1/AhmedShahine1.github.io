@@ -12,70 +12,56 @@ if ('IntersectionObserver' in window) {
   $$('.reveal').forEach(element => observer.observe(element));
 }
 
-const motion = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-const root = document.documentElement;
-const surfaces = '.impact-feature,.impact-tile,.skillgroup,.profile-story,.profile-facts,.case,.case-grid > div,.timeline,.ai-roadmap article,.card,.gov-feature,.gov-preview,.contact';
-const controls = '.btn,.nav-cta,.tag,.focus-pills span,.flow span,.navlinks a,.impact-heading a,.brand';
-const art = document.querySelector('.hero-art');
-let frame = 0;
-let pointer = null;
-let previous = [];
-
-function clearElement(element) {
-  ['--local-x','--local-y','--tilt-x','--tilt-y','--mag-x','--mag-y'].forEach(property => element.style.removeProperty(property));
-  element.classList.remove('pointer-active');
+// Localized circuit-grid illumination; no moving controls or cards.
+const motion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+const canvas = document.createElement('canvas');
+canvas.className = 'circuit-field';
+canvas.setAttribute('aria-hidden', 'true');
+document.body.prepend(canvas);
+const ctx = canvas.getContext('2d');
+let frame = 0, point = null, active = null, width = 0, height = 0;
+const targets = '.impact-feature,.impact-tile,.skillgroup,.profile-story,.profile-facts,.case,.timeline,.ai-roadmap article,.card,.gov-feature,.contact';
+function resize() {
+  width = innerWidth; height = innerHeight;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = width * dpr; canvas.height = height * dpr;
+  if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (point) schedule();
 }
-function reset() {
-  if (frame) cancelAnimationFrame(frame);
+function schedule() { if (!frame) frame = requestAnimationFrame(draw); }
+function draw() {
   frame = 0;
-  pointer = null;
-  previous.forEach(clearElement);
-  previous = [];
-  root.classList.remove('pointer-live');
-  root.style.removeProperty('--pointer-x');
-  root.style.removeProperty('--pointer-y');
-  root.style.removeProperty('--scene-x');
-  root.style.removeProperty('--scene-y');
-}
-function render() {
-  frame = 0;
-  if (!motion.matches || !pointer) return;
-  const { x, y, target } = pointer;
-  root.style.setProperty('--pointer-x', x + 'px');
-  root.style.setProperty('--pointer-y', y + 'px');
-  root.style.setProperty('--scene-x', ((x / Math.max(innerWidth, 1) - .5) * 30) + 'px');
-  root.style.setProperty('--scene-y', ((y / Math.max(innerHeight, 1) - .5) * 22) + 'px');
-  root.classList.add('pointer-live');
-  const active = [];
-  if (target instanceof Element) {
-    const surface = target.closest(surfaces);
-    const control = target.closest(controls);
-    if (surface) active.push(surface);
-    if (control && control !== surface) active.push(control);
+  if (!ctx) return;
+  ctx.clearRect(0, 0, width, height);
+  if (!point || !motion.matches) return;
+  const {x,y} = point, step = 38, radius = 175;
+  for (let gx = Math.floor((x-radius)/step)*step; gx <= x+radius; gx+=step) {
+    for (let gy = Math.floor((y-radius)/step)*step; gy <= y+radius; gy+=step) {
+      const distance = Math.hypot(gx-x,gy-y);
+      if (distance >= radius) continue;
+      const strength = (1-distance/radius)**2;
+      ctx.fillStyle = 'rgba(103,232,249,'+(strength*.65)+')';
+      ctx.beginPath();ctx.arc(gx,gy,1+strength*1.5,0,Math.PI*2);ctx.fill();
+      ctx.strokeStyle = 'rgba(56,189,248,'+(strength*.3)+')';
+      ctx.beginPath();ctx.moveTo(gx,gy);ctx.lineTo(gx+step,gy);ctx.moveTo(gx,gy);ctx.lineTo(gx,gy+step);ctx.stroke();
+    }
   }
-  previous.filter(element => !active.includes(element)).forEach(clearElement);
-  active.forEach(element => {
-    const r = element.getBoundingClientRect();
-    if (!r.width || !r.height) return;
-    const nx = Math.max(-1, Math.min(1, (x - r.left) / r.width * 2 - 1));
-    const ny = Math.max(-1, Math.min(1, (y - r.top) / r.height * 2 - 1));
-    element.style.setProperty('--local-x', (nx + 1) * 50 + '%');
-    element.style.setProperty('--local-y', (ny + 1) * 50 + '%');
-    element.style.setProperty('--tilt-x', (-ny * 2.5) + 'deg');
-    element.style.setProperty('--tilt-y', (nx * 2.5) + 'deg');
-    element.style.setProperty('--mag-x', (nx * 3) + 'px');
-    element.style.setProperty('--mag-y', (ny * 3) + 'px');
-    element.classList.add('pointer-active');
-  });
-  previous = active;
 }
-document.addEventListener('pointermove', event => {
-  if (!motion.matches || event.pointerType !== 'mouse') return;
-  pointer = { x: event.clientX, y: event.clientY, target: event.target };
-  if (!frame) frame = requestAnimationFrame(render);
-}, { passive: true });
-document.documentElement.addEventListener('pointerleave', reset);
-window.addEventListener('blur', reset);
-window.addEventListener('scroll', reset, { passive: true });
-document.addEventListener('visibilitychange', () => { if (document.hidden) reset(); });
-motion.addEventListener('change', reset);
+function clear() {
+  point=null;
+  if(active) active.classList.remove('circuit-active');
+  active=null;schedule();
+}
+document.addEventListener('pointermove', e => {
+  if (!motion.matches || e.pointerType !== 'mouse') return;
+  point={x:e.clientX,y:e.clientY};
+  const next=e.target instanceof Element ? e.target.closest(targets) : null;
+  if(next!==active){if(active)active.classList.remove('circuit-active');active=next;if(active)active.classList.add('circuit-active');}
+  schedule();
+},{passive:true});
+document.documentElement.addEventListener('pointerleave',clear);
+window.addEventListener('blur',clear);
+window.addEventListener('resize',resize,{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clear();});
+motion.addEventListener('change',clear);
+resize();
